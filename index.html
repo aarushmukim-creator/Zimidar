@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Zimidar Bar and Grill, Brampton</title>
+<title>Demo: Zimidar Bar and Grill, Brampton</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="Design preview for Zimidar Bar and Grill: Punjabi and Hakka food at two Brampton locations. Menu, hours, phone numbers and directions.">
@@ -28,15 +28,17 @@ p,figure{margin:0}img{display:block;width:100%}a{color:inherit;text-underline-of
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#180b06f2 0,#180b06c4 30%,#180b0633 52%,transparent 64%),linear-gradient(#180b06a6,transparent 18%)}
 
-.nav{position:fixed;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);transition:transform .35s}
-.nav.away{transform:translateY(-110%)}.nav.solid{background:var(--deep)}
+.stamp{position:fixed;inset:32px 0 0;z-index:25;pointer-events:none}
+.demo{position:fixed;inset:0 0 auto;z-index:30;height:32px;display:flex;align-items:center;justify-content:center;gap:10px;background:#a5281a;color:#fff;font-size:15px;line-height:1;white-space:nowrap}.demo b{letter-spacing:.06em}
+.nav{position:fixed;inset:32px 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);transition:transform .35s}
+.nav.away{transform:translateY(calc(-100% - 40px))}.nav.solid{background:var(--deep)}
 .nav nav{display:flex;gap:32px;align-items:center}
 .nav nav a:not(.btn){text-decoration:none;font-size:17px;padding:10px 0}.nav nav a:not(.btn):hover{text-decoration:underline}
 .nav .btn{min-height:46px}
 .mark{font:400 34px/1 var(--display);text-decoration:none;color:var(--gold)}
 
 .hero{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;position:relative;z-index:3}
-.lead{margin:auto 0;padding:84px var(--g) 10px;width:min(760px,54vw)}
+.lead{margin:auto 0;padding:112px var(--g) 10px;width:min(760px,54vw)}
 .hero h1{font-size:clamp(46px,min(5.7vw,12vh),108px);line-height:.98}
 .lead p{margin-top:22px;font-size:20px;max-width:35ch}.lead .go{margin-top:26px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--mustard);color:var(--ink)}
@@ -103,7 +105,7 @@ footer{background:var(--deep);padding-block:56px}footer .wrap{display:grid;grid-
 /* The gallery: its own full-screen window. Scrolling inside it walks you down the hall. */
 #tour{position:fixed;inset:0;z-index:20;background:#120803;overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity .6s;outline:0}
 #tour.in{opacity:1}#tour[hidden]{display:none}
-#leave{position:fixed;z-index:2;top:16px;right:var(--g)}
+#leave{position:fixed;z-index:2;top:46px;right:var(--g)}
 .touring{overflow:hidden}.walk{height:860vh}
 .hall{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #hall{position:absolute;inset:0;width:100%;height:100%}
@@ -126,14 +128,15 @@ footer{background:var(--deep);padding-block:56px}footer .wrap{display:grid;grid-
 
 @media(max-width:900px){.nav nav a:not(.btn){display:none}}
 @media(max-width:800px){
+  .demo{font-size:12.5px;gap:7px}
   .hall::after{background:linear-gradient(transparent 68%,#120803d0 86%)}
   .nav{padding-block:12px}.mark{font-size:30px}
   .shade{background:linear-gradient(#180b06f0 0,#180b06d0 30%,transparent 48%)}
-  .hero{min-height:690px}.lead{margin:0;padding-top:88px;width:auto}
+  .hero{min-height:690px}.lead{margin:0;padding-top:112px;width:auto}
   .hero h1{font-size:clamp(42px,12.6vw,58px)}.lead p{display:none}
   .facts{margin-top:auto}.facts>div{grid-template-columns:minmax(0,1fr);padding:14px 14px 16px var(--g);gap:6px;align-content:start}.facts>div+div{padding-left:14px}
   .facts h2{font-size:21px;margin:0}.facts p{font-size:15px;line-height:1.35}.tel{font-size:23px;padding:6px 0 2px}
-  .chapter{min-height:180vh;align-items:flex-start;padding-top:0}.chapter>div{width:100%;position:sticky;top:84px;margin-block:40vh}.chapter p{margin-top:10px;font-size:18px}.chapter .price{font-size:25px;color:#ffd069}
+  .chapter{min-height:180vh;align-items:flex-start;padding-top:0}.chapter>div{width:100%;position:sticky;top:108px;margin-block:40vh}.chapter p{margin-top:10px;font-size:18px}.chapter .price{font-size:25px;color:#ffd069}
   .a,.b,.c,.d,.e{grid-column:1/-1}.e>div{aspect-ratio:4/3}
   .places,.invite .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
   .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--g));padding-inline:var(--g);scrollbar-width:none}.tabs button{flex:none}
@@ -143,6 +146,8 @@ footer{background:var(--deep);padding-block:56px}footer .wrap{display:grid;grid-
 </style>
 </head>
 <body>
+<p class="demo"><b>DEMO</b> Made for Zimidar Bar and Grill. Not their live website.</p>
+<div class="stamp" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="shade" id="shade" aria-hidden="true"></div>
 
@@ -4681,6 +4686,14 @@ const PLACES = [{ from: 720, to: 1740 }, { from: 720, to: 1560 }];
 
 for (const i of document.querySelectorAll('[data-photo]')) i.src = PLATES[i.dataset.photo].src;
 for (const i of document.querySelectorAll('[data-food]')) i.src = FOOD[i.dataset.food].src;
+/* The DEMO mark that repeats over every screen. Delete this block, the .stamp and .demo lines in index.html and style.css when the site goes live. */
+{
+  const w = innerWidth <= 800 ? 330 : 520, h = w * .72, size = w * .125;
+  const word = (x, y) => `<text x="${x}" y="${y}" transform="rotate(-24 ${x} ${y})" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="${size}" letter-spacing="${size * .14}" fill="#fff" fill-opacity=".15" stroke="#1a0903" stroke-opacity=".2" stroke-width="1">DEMO</text>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${word(w * .27, h * .36)}${word(w * .77, h * .86)}</svg>`;
+  document.querySelector('.stamp').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
 const $ = id => document.getElementById(id);
 const clock = m => { m %= 1440; const h = Math.floor(m / 60); return m === 720 ? 'noon' : (h % 12 || 12) + (h < 12 ? ' am' : ' pm'); };
 
